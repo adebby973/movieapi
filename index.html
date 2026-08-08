@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>movie api</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 100%; 
+            min-height: 100vh;
+            background-color: #121214; 
+            color: #ffffff;
+            display: flex; 
+            justify-content: center; 
+            font-family: sans-serif;
+            padding: 20px 0;
+        }
+
+        /* Responsive container layout */
+        section {
+            background-color: #1a1a1e; 
+            border: 1px solid #2a2a30; 
+            width: 90%; 
+            max-width: 1200px; 
+            padding: 24px; 
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        header {
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            flex-wrap: wrap; 
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        header h2 {
+            font-size: 1.5em; 
+        }
+
+        header ul {
+            display: flex; 
+            gap: 20px; 
+            list-style: none;
+            flex-wrap: wrap; 
+        }
+
+        header a {
+            text-decoration: none; 
+            color: #4361ee;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        header a:hover {
+            color: #3f37c9;
+        }
+
+        .search-container {
+            display: flex; 
+            justify-content: center; 
+            width: 100%; 
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        #name {
+            background-color: #26262b;
+            color: #ffffff;
+            width: 70%; 
+            padding: 12px; 
+            border: 1px solid #3a3a42; 
+            border-radius: 6px;
+            outline: none;
+        }
+
+        #name:focus {
+            border-color: #4361ee;
+        }
+
+        #moviesearch {
+            padding: 12px 24px; 
+            background: #4361ee; 
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s ease;
+        }
+
+        #moviesearch:hover {
+            background: #3f37c9;
+        }
+
+        /* Responsive Grid layout */
+        #display {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); 
+            width: 100%;
+            gap: 25px; 
+        }
+
+        #display div {
+            box-shadow: 0px 4px 20px rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+            background: #202024;
+            text-align: center;
+            border: 1px solid #2a2a30;
+            transition: transform 0.2s ease;
+        }
+
+        #display div:hover {
+            transform: translateY(-5px);
+        }
+
+        #display img {
+            width: 100%; 
+            height: 340px;
+            object-fit: cover; 
+            border-radius: 6px;
+        }
+
+        #display h2 {
+            font-size: 1.1em; 
+            margin: 12px 0 6px 0;
+            color: #fff;
+        }
+
+        #display p {
+            font-size: 0.9em;
+            margin: 4px 0;
+            color: #a0a0a5;
+        }
+
+        /* Centered banner layout modifier */
+        .centered-banner {
+            display: block;
+            width: 300px;
+            margin: 40px auto;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <section> 
+        <header>
+            <h2 style="color: #4361ee;">Movie<span style="color: white;">hub</span></h2>
+            <ul>
+                <li><a href="#">Romance</a></li>
+                <li><a href="#">Fantasy</a></li>
+                <li><a href="#">Action</a></li>
+                <li><a href="#">Horror</a></li>
+            </ul>
+        </header>
+        
+        <div class="search-container">
+            <input type="text" id="name" placeholder="Search for movies...">
+            <button id="moviesearch" onclick="getmovie()">Search</button>
+        </div>
+
+      
+        <!-- Kept hidden initially as requested -->
+        <div id="display" style="display: none;"></div>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>
